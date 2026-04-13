@@ -1,0 +1,13 @@
+Last updated: 2026-04-13 16:49:42
+Total events: 190
+
+By city:
+  San Francisco: 71
+  Santa Cruz: 4
+  San Jose: 11
+  San Diego: 104
+
+By genre:
+  Electronic: 99
+  Indie: 44
+  Rap: 47
