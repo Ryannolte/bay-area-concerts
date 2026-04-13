@@ -1,0 +1,3799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA Electronic Music — Upcoming Shows</title>
+    <style>
+        /* ── Reset ──────────────────────────────────────── */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ── Design tokens ──────────────────────────────── */
+        :root {
+            --bg:           #000000;
+            --surface:      #0c0c0c;
+            --border:       #1c1c1c;
+            --text:         #e8e8e8;
+            --text-bright:  #ffffff;
+            --muted:        #888888;
+            --subtle:       #666666;
+            --heading:      #ffffff;
+            --tab-active:   #ffffff;
+            --tab-inactive: #777777;
+            --link:         #c0c0c0;
+            --link-hover:   #ffffff;
+            --font:         Georgia, 'Times New Roman', Times, serif;
+        }
+
+        /* ── Base ───────────────────────────────────────── */
+        html, body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 17px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Layout ─────────────────────────────────────── */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 52px 24px 88px;
+        }
+
+        /* ── Header ─────────────────────────────────────── */
+        header {
+            margin-bottom: 36px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: normal;
+            color: var(--heading);
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* ── Stats row ──────────────────────────────────── */
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 20px;
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .stats strong { color: var(--text); }
+
+        /* ── Filter bar ─────────────────────────────────── */
+        .filter-bar {
+            margin-bottom: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            min-width: 38px;
+            flex-shrink: 0;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font);
+            font-size: 15px;
+            color: var(--tab-inactive);
+            padding: 4px 14px 4px 0;
+            margin-right: 2px;
+            border-bottom: 1px solid transparent;
+            transition: color 0.12s, border-color 0.12s;
+            letter-spacing: 0.01em;
+        }
+
+        .tab:hover {
+            color: var(--text-bright);
+        }
+
+        .tab.active {
+            color: var(--tab-active);
+            border-bottom-color: var(--tab-active);
+        }
+
+        /* ── Card list ──────────────────────────────────── */
+        .card-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Individual card ────────────────────────────── */
+        .card {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        /* City badge · genre badge · venue */
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 7px;
+            min-width: 0;
+        }
+
+        .city-tag,
+        .genre-tag {
+            flex-shrink: 0;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2px 5px;
+            border-radius: 1px;
+        }
+
+        .venue {
+            font-size: 14px;
+            font-style: italic;
+            color: var(--subtle);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Event title */
+        .event-name {
+            font-size: 19px;
+            font-weight: normal;
+            color: var(--text-bright);
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+        /* Footer row */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .event-info {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .date  { color: var(--text); }
+        .sep   { color: var(--border); }
+        .price { color: var(--muted); }
+
+        /* ── Tickets link ───────────────────────────────── */
+        .tickets-link {
+            flex-shrink: 0;
+            font-size: 14px;
+            letter-spacing: 0.04em;
+            color: var(--link);
+            text-decoration: none;
+            border-bottom: 1px solid var(--subtle);
+            padding-bottom: 1px;
+            transition: color 0.12s, border-color 0.12s;
+        }
+
+        .tickets-link:hover {
+            color: var(--link-hover);
+            border-color: var(--link-hover);
+        }
+
+        /* ── Empty / no-results state ───────────────────── */
+        .no-results {
+            display: none;
+            padding: 44px 0;
+            font-size: 15px;
+            font-style: italic;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ── Footer ─────────────────────────────────────── */
+        footer {
+            margin-top: 48px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            font-style: italic;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        /* ── Responsive ─────────────────────────────────── */
+        @media (max-width: 500px) {
+            .container   { padding: 32px 16px 64px; }
+            h1           { font-size: 22px; }
+            .card-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .filter-group { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <p class="eyebrow">California // Live Music</p>
+            <h1>Upcoming Shows</h1>
+            <p class="subtitle">Electronic · Indie · Rap — SF, Santa Cruz, San Jose, San Diego</p>
+            <div class="stats">
+                <span><strong id="event-count">190</strong> events</span>
+                <span>Francisco <strong>71</strong></span><span>Cruz <strong>4</strong></span><span>Jose <strong>11</strong></span><span>Diego <strong>104</strong></span>
+                <span>Next 60 days</span>
+            </div>
+        </header>
+
+        <!-- ── Filter tabs ──────────────────────────── -->
+        <nav class="filter-bar" aria-label="Filter events">
+
+            <div class="filter-group">
+                <span class="filter-label">City</span>
+                <div class="tabs" id="city-tabs" role="tablist">
+                    <button class="tab active" data-filter="all">All</button>
+                    <button class="tab" data-filter="San Francisco">San Francisco</button>
+                    <button class="tab" data-filter="Santa Cruz">Santa Cruz</button>
+                    <button class="tab" data-filter="San Jose">San Jose</button>
+                    <button class="tab" data-filter="San Diego">San Diego</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <span class="filter-label">Genre</span>
+                <div class="tabs" id="genre-tabs" role="tablist">
+                    <button class="tab active" data-filter="all">All</button>
+                    <button class="tab" data-filter="Electronic">Electronic</button>
+                    <button class="tab" data-filter="Indie">Indie</button>
+                    <button class="tab" data-filter="Rap">Rap</button>
+                </div>
+            </div>
+
+        </nav>
+
+        <!-- ── Event cards ──────────────────────────── -->
+        <main class="card-list" id="card-list">
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Warfield</span>
+            </div>
+            <h2 class="event-name">Joost Klein</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, Apr 13</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7O31_" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">NiNi Music</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, Apr 13</span>
+                    <span class="sep">·</span><span class="time">6:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/nini-music-san-diego-california-04-13-2026/event/0A00642C6A181A53" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">COBRAH - TORN TOUR w/ DJ Latex</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, Apr 14</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $41.30</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/cobrah-torn-tour-music-box-tickets/14841173" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Great American Music Hall</span>
+            </div>
+            <h2 class="event-name">Mind Enterprises</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Apr 15</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7-3uo" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">NewDad</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Apr 15</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $37.05</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/newdad-the-independent-tickets/14603003" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">The Ritz</span>
+            </div>
+            <h2 class="event-name">NiNi, BOTCASH ft. TJ Minor, Cyborg Octopus</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Apr 15</span>
+                    <span class="sep">·</span><span class="time">6:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $27.74</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/nini-botcash-ft-tj-minor-the-ritz-tickets/14072474" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">Hasan Raheem</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 16</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $44.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/hasan-raheem-the-independent-tickets/14185844" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Kole &#x27;the gallery&#x27; tour with ClayDough, Veotis Latchison, and DJ Kenzo</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 16</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $22.65</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/kole-the-gallery-tour-with-cafe-du-nord-tickets/14076464" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Beach House</span>
+            </div>
+            <h2 class="event-name">Parmalee, Sara Petite, DJ Ron Major</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 16</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $42.68</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/parmalee-sara-petite-dj-ron-beach-house-tickets/14000624" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Chuwi - Primavera Tour 2026</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 16</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/chuwi-primavera-tour-2026-san-diego-california-04-16-2026/event/0A006442F2E998B3" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Ryan Ellis - The Better Days Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 16</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/ryan-ellis-the-better-days-tour-san-diego-california-04-16-2026/event/0A00645269D82C16" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Humphreys Backstage Live</span>
+            </div>
+            <h2 class="event-name">Dave Lebental</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 16</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/dave-lebental-san-diego-california-04-16-2026/event/0A006446DAF99186" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Bellaire with MPHD</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 17</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $33.45</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/bellaire-with-mphd-cafe-du-nord-tickets/14808383" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Pier 48</span>
+            </div>
+            <h2 class="event-name">Kaskade</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 17</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7-z7F" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Neck of the Woods</span>
+            </div>
+            <h2 class="event-name">Baths</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 17</span>
+                    <span class="sep">·</span><span class="time">8:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $30.33</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/baths-neck-of-the-woods-tickets/14151274" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">Hasan Raheem</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 17</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/hasan-raheem-the-independent-tickets/14104684" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Dime Industries Presents: aurorawave</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 17</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/dime-industries-presents-aurorawave-san-diego-california-04-17-2026/event/0A006382CD557901" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Slacker Presents - EUPHORIC: A Night Inspired by Euphoria (18+ w/ ID)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 17</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/slacker-presents-euphoric-a-night-inspired-san-diego-california-04-17-2026/event/0A00646490374A48" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">My Life With The Thrill Kill Kult - Delicate Terror Tour Part 2 With Special Guests LIGHT ASYLUM, DIE SEXUAL, DEVORA, and HEAVY HALO</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 17</span>
+                    <span class="sep">·</span><span class="time">7:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $38.30</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/my-life-with-the-thrill-music-box-tickets/13990604" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">Flashback: A 2010s EDM Tribute Party</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 17</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/flashback-a-2010s-edm-tribute-nova-sd-tickets/14825653" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Corazon del Barrio</span>
+            </div>
+            <h2 class="event-name">Nb Ridaz Live In Corazon Del Barrio</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 17</span>
+                    <span class="sep">·</span><span class="time">7:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/nb-ridaz-live-in-corazon-corazon-del-barrio-tickets/14747743" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Pier 48</span>
+            </div>
+            <h2 class="event-name">Prospa b2b Josh Baker (21+)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 18</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7-4fU" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">MGNA Crrrta —The Beautiful Disaster Tour (Night 1)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 18</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/mgna-crrrta-the-beautiful-disaster-brick-and-mortar-music-hall-tickets/14736563" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="Santa Cruz" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">Santa Cruz</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Moe&#x27;s Alley</span>
+            </div>
+            <h2 class="event-name">(((folkYEAH!))) Presents - Throwing Muses w/ Artsick</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 18</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $36.95</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/folkyeah-presents-throwing-moes-alley-tickets/14115624" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">R&amp;B ONLY LIVE - San Diego, CA</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 18</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.universe.com/events/r-b-only-live-san-diego-ca-tickets-X2LG7Q?ref=ticketmaster" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Satsang - The Story of You 10 Year Anniversary Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 18</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/satsang-the-story-of-you-10-san-diego-california-04-18-2026/event/0A00636F26E0A845" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">Time Machine: 90s - 2000s Throwback Dance Party</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 18</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/time-machine-90s-nova-sd-tickets/14826873" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Petco Park</span>
+            </div>
+            <h2 class="event-name">Cypress Hill: High &amp; Outside - Above the Zone</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 18</span>
+                    <span class="sep">·</span><span class="time">5:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/cypress-hill-high-outside-above-the-san-diego-california-04-18-2026/event/0A006427AA3F44D5" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Neck of the Woods</span>
+            </div>
+            <h2 class="event-name">Food House/ Jedwill</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, Apr 19</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $22.39</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/food-house-jedwill-neck-of-the-woods-tickets/14737213" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">MGNA Crrrta —The Beautiful Disaster Tour (Night 2)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, Apr 19</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/mgna-crrrta-the-beautiful-disaster-brick-and-mortar-music-hall-tickets/14742273" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">JANE HANDCOCK</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, Apr 19</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $32.47</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/jane-handcock-the-independent-tickets/14171914" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">GWAR: Gor Gor Strikes Back</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, Apr 19</span>
+                    <span class="sep">·</span><span class="time">6:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/gwar-gor-gor-strikes-back-san-diego-california-04-19-2026/event/0A00638ABFCA7BE5" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Flyte</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, Apr 20</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/flyte-brick-and-mortar-music-hall-tickets/14381593" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">August Hall</span>
+            </div>
+            <h2 class="event-name">Moonshine Bandits</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Apr 22</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/moonshine-bandits-san-francisco-california-04-22-2026/event/1C00643BA653C149" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Lane Pittman</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Apr 22</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/lane-pittman-san-diego-california-04-22-2026/event/0A00645398C694EA" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Mike Love with Dub FX</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Apr 22</span>
+                    <span class="sep">·</span><span class="time">8:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $37.12</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/mike-love-with-dub-fx-music-box-tickets/14174904" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">Skizzy Mars</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 23</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $31.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/skizzy-mars-the-independent-tickets/14066734" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">JayDon: Flamed Up</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 23</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/jaydon-flamed-up-san-diego-california-04-23-2026/event/0A006445543F2C09" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">1015 Folsom</span>
+            </div>
+            <h2 class="event-name">ROZ (21 and Over)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 24</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7Od89" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Neck of the Woods</span>
+            </div>
+            <h2 class="event-name">Suver/ Malaphor/ Jung Mudra</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 24</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $14.60</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/suver-malaphor-jung-mudra-neck-of-the-woods-tickets/14780793" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Beach House</span>
+            </div>
+            <h2 class="event-name">KBong &amp; Johnny Cosmic with Dubbest, Alific</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 24</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $37.12</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/kbong-johnny-cosmic-with-beach-house-tickets/14056404" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Grave Secrets</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 24</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/grave-secrets-san-diego-california-04-24-2026/event/0A006473BF55CCE1" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">Mutate: Kayzo</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Apr 24</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $29.95</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/mutate-kayzo-nova-sd-tickets/14188174" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">LatinFestSF</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 25</span>
+                    <span class="sep">·</span><span class="time">7:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $56.11</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/latinfestsf-cafe-du-nord-tickets/14179754" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Neck of the Woods</span>
+            </div>
+            <h2 class="event-name">Sacramento/ Spa/ AZ Power/ Bad Spring</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 25</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $14.60</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/sacramento-spa-az-power-bad-neck-of-the-woods-tickets/14819973" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">San Jose Civic</span>
+            </div>
+            <h2 class="event-name">Mike Sherm &amp; Friends</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 25</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/mike-sherm-friends-san-jose-california-04-25-2026/event/1C006446B1E5DEC3" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Beach House</span>
+            </div>
+            <h2 class="event-name">Fortunate Youth, Earthstrong, Boostive</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 25</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/fortunate-youth-earthstrong-boostive-beach-house-tickets/14080384" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">The Black Dahlia Murder</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 25</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/the-black-dahlia-murder-san-diego-california-04-25-2026/event/0A00642968191D3F" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Willowake</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 25</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/willowake-san-diego-california-04-25-2026/event/0A00643003133C44" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">Shiba San, Gene Farris</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 25</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/shiba-san-gene-farris-nova-sd-tickets/14817683" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Balboa Theatre</span>
+            </div>
+            <h2 class="event-name">Ichiko Aoba - Across The Oceans Tour 2026</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Apr 25</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/ichiko-aoba-across-the-oceans-tour-san-diego-california-04-25-2026/event/0A006337C3214078" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Strawberry Milk Cut + Cathedral Bells</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, Apr 26</span>
+                    <span class="sep">·</span><span class="time">7:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $22.94</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/strawberry-milk-cut-cathedral-brick-and-mortar-music-hall-tickets/14772113" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">slchld</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, Apr 26</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/slchld-san-diego-california-04-26-2026/event/0A00643763814C9A" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">((( O ))), Charity Joy Brown</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, Apr 26</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $32.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/-o-charity-joy-music-box-tickets/14781863" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">San Jose Civic</span>
+            </div>
+            <h2 class="event-name">BLESSD - EL MEJOR HOMBRE DEL MUNDO TOUR - SAN JOSE</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Apr 29</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/blessd-el-mejor-hombre-del-mundo-san-jose-california-04-29-2026/event/1C00642F9DF9BA7E" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">The Toxhards - &quot;Get Destructive Tour&quot; Spring 2026 Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Apr 29</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/the-toxhards-get-destructive-tour-spring-san-diego-california-04-29-2026/event/0A00646AF0DAF60C" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick &amp; Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">A Night With Devin Kennedy // Support from Taylor Bickett</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 30</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/a-night-with-devin-kennedy-brick-mortar-music-hall-tickets/14695763" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Beach House</span>
+            </div>
+            <h2 class="event-name">Randy Rogers Band</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 30</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/randy-rogers-band-beach-house-tickets/14738463" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Happy Landing</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 30</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/happy-landing-san-diego-california-04-30-2026/event/0A006430DF3DE7CC" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">[I DONT KNOW HOW BUT THEY FOUND ME]</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 30</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/i-dont-know-how-but-they-san-diego-california-04-30-2026/event/0A00636D634E3BFD" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Observatory North Park</span>
+            </div>
+            <h2 class="event-name">Autumn! Performing Live!</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Apr 30</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/autumn-performing-live-san-diego-california-04-30-2026/event/0B006430FBAA55FE" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">1015 Folsom</span>
+            </div>
+            <h2 class="event-name">Angrybaby (21+ Event)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 1</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7OMap" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Knumears</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 1</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/knumears-san-diego-california-05-01-2026/event/0A00647291B173BB" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">The Crane Wives - ACT I  with special guest Lilith Max</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 1</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/the-crane-wives-act-i-with-san-diego-california-05-01-2026/event/0A00643592B36D45" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Brigitte Calls Me Baby - MOVED TO SOMA SIDESTAGE</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 1</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/brigitte-calls-me-baby-moved-to-san-diego-california-05-01-2026/event/0A0064295EFE188C" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">YDG</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 1</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $24.95</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/ydg-nova-sd-tickets/14749823" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="Santa Cruz" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">Santa Cruz</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Quarry Amphitheater</span>
+            </div>
+            <h2 class="event-name">Peach Pit</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 2</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/peach-pit-quarry-amphitheater-tickets/14142894" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Ritz</span>
+            </div>
+            <h2 class="event-name">SAD! An Emo Rap Thing with Blade Trip</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 2</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $19</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/sad-an-emo-rap-thing-the-ritz-tickets/14769923" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Devin Kennedy</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 2</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/devin-kennedy-san-diego-california-05-02-2026/event/0A0063732285A923" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Gasolina Party (18+ w/ ID)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 2</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/gasolina-party-18-w-id-san-diego-california-05-02-2026/event/0A006471BE20B849" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">The Castro Theatre</span>
+            </div>
+            <h2 class="event-name">Jose Gonzalez</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 3</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/jose-gonzalez-san-francisco-california-05-03-2026/event/1C00635C36B2EA11" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Tomboy LIVE at Brick &amp; Mortar (San Francisco, CA)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 3</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/tomboy-live-at-brick-brick-and-mortar-music-hall-tickets/14176274" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Happy Landing with Lostboycrow</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 3</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $30.36</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/happy-landing-with-lostboycrow-cafe-du-nord-tickets/14073044" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Easy Honey</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 3</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/easy-honey-san-diego-california-05-03-2026/event/0A006429585E14F1" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Moonchild: Waves Tour w/ Brittney Carter</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 3</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $45.80</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/moonchild-waves-tour-w-brittney-music-box-tickets/14627353" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Bimbo&#x27;s 365 Club</span>
+            </div>
+            <h2 class="event-name">José González</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, May 4</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $67.73</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/jos-gonzlez-bimbos-365-club-tickets/14012624" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Stanley Simmons</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, May 4</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/stanley-simmons-san-diego-california-05-04-2026/event/0A00647F5A552455" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Soma</span>
+            </div>
+            <h2 class="event-name">Concrete Boys</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, May 4</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7-__I" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Music Box - San Diego</span>
+            </div>
+            <h2 class="event-name">Powfu</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, May 4</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7O-3v" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">SOMA - Sidestage</span>
+            </div>
+            <h2 class="event-name">CONCRETE BOYS: IT&#x27;S US - VOL. 2 TOUR</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, May 4</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $29.71</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/concrete-boys-its-us-soma-sidestage-tickets/14736533" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Powfu Presents: The Lofi Library Tour w/ Jomie and Ouse</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, May 4</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $32.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/powfu-presents-the-lofi-library-music-box-tickets/14065244" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">The Fillmore</span>
+            </div>
+            <h2 class="event-name">The Wood Brothers</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 5</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/the-wood-brothers-san-francisco-california-05-05-2026/event/1C0063929D309630" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">Grace Ives</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 5</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $34.05</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/grace-ives-the-independent-tickets/14174774" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Jensen McRae - God Has A Hitman Tour w/ Marie Dresselhuis</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 5</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $32.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/jensen-mcrae-god-music-box-tickets/14021074" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">Powfu Presents: Lofi Library Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, May 6</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $31.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/powfu-presents-lofi-library-tour-the-independent-tickets/14065694" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Eric Johnson - Texaphonic Tour 2026</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, May 6</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/eric-johnson-texaphonic-tour-2026-san-diego-california-05-06-2026/event/0A00638B531D139E" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Devon Gabriella</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, May 7</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $28.30</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/devon-gabriella-cafe-du-nord-tickets/14821893" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Neck of the Woods</span>
+            </div>
+            <h2 class="event-name">Blu &amp; Exile</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 8</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $26.93</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/blu-exile-neck-of-the-woods-tickets/14752003" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">Concrete Boys</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 8</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7-_oz" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Red Lotus</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 8</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $28.30</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/red-lotus-cafe-du-nord-tickets/14817923" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Ritz</span>
+            </div>
+            <h2 class="event-name">  GOODIES: 2000&#x27;s HIP HOP NITE</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 8</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $13.85</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/-goodies-2000s-hip-the-ritz-tickets/14833683" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">The Dear Hunter - The Road to Sunya Tour 2026</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 8</span>
+                    <span class="sep">·</span><span class="time">6:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/the-dear-hunter-the-road-to-san-diego-california-05-08-2026/event/0A00645465C343B2" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Ashley Kutcher</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 8</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/ashley-kutcher-san-diego-california-05-08-2026/event/0A006430E461EE10" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Forester - Somewhere in Between w/ ME N U and Andrea Calabria</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 8</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $32.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/forester-somewhere-in-music-box-tickets/14103144" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">KLOUD w/ Special Guest Pleasurekraft</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 8</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $19.95</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/kloud-w-special-guest-pleasurekraft-nova-sd-tickets/14755733" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Soma</span>
+            </div>
+            <h2 class="event-name">Baby Keem - The Ca$ino Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 8</span>
+                    <span class="sep">·</span><span class="time">8:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/baby-keem-the-caino-soma-mainstage-tickets/14145474?pl=soma" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Coma Cinema with Trace Mountains, and Léna Bartels</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 9</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $28.30</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/coma-cinema-with-trace-mountains-cafe-du-nord-tickets/14699533" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Arm&#x27;s Length: There&#x27;s A Whole World... Tour - North America 2026</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 9</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/arms-length-theres-a-whole-world-san-diego-california-05-09-2026/event/0A00638568D82CBF" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">R3HAB</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 9</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $24.95</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/r3hab-nova-sd-tickets/14795583" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">SOMA - Mainstage</span>
+            </div>
+            <h2 class="event-name">Snow Tha Product - BEFORE I CRASHOUT</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 9</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/snow-tha-product-soma-mainstage-tickets/14724533" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">House of Blues Gospel Brunch</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 10</span>
+                    <span class="sep">·</span><span class="time">10:00 AM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/house-of-blues-gospel-brunch-san-diego-california-05-10-2026/event/0A00644A72962591" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">House of Blues Gospel Brunch</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 10</span>
+                    <span class="sep">·</span><span class="time">1:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/house-of-blues-gospel-brunch-san-diego-california-05-10-2026/event/0A00644A8D4A41F5" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Little Miss Nasty, GG Magree, Mimi Barks</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 10</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $37.12</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/little-miss-nasty-gg-magree-music-box-tickets/14078054" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">The Rady Shell at Jacobs Park</span>
+            </div>
+            <h2 class="event-name">The Avett Brothers and Mike Patton present AVTT/PTTN</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 10</span>
+                    <span class="sep">·</span><span class="time">7:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/the-avett-brothers-and-mike-patton-san-diego-california-05-10-2026/event/0A00636C5111A5D6" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Swedish American Hall</span>
+            </div>
+            <h2 class="event-name">Ana Roxanne</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 12</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $39.63</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/ana-roxanne-swedish-american-hall-tickets/14782993" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Brick By Brick</span>
+            </div>
+            <h2 class="event-name">Uada &amp; Mortiis: The Witches of Dystopia Tour with special guests</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 12</span>
+                    <span class="sep">·</span><span class="time">7:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $32.14</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/uada-mortiis-the-witches-brick-by-brick-tickets/13997494" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="Santa Cruz" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">Santa Cruz</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Moe&#x27;s Alley</span>
+            </div>
+            <h2 class="event-name">Moe&#x27;s Alley Presents: Nat Lefkoff, Dead Nettle and Good Friends</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, May 13</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $18</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/moes-alley-presents-nat-lefkoff-moes-alley-tickets/14805943" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Caroline Kingsbury — Shock Treatment Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, May 14</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $27.58</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/caroline-kingsbury-shock-treatment-brick-and-mortar-music-hall-tickets/14160804" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">smokedope2016:The Comedown Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, May 14</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/smokedope2016the-comedown-tour-san-diego-california-05-14-2026/event/0A006477C30B9E5A" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Brothertiger, and Hotel Pools</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 15</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $24.71</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/brothertiger-and-hotel-pools-cafe-du-nord-tickets/14125584" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">August Hall</span>
+            </div>
+            <h2 class="event-name">Elio Mei Presents: Tomato! Tomato! Tomato!</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 15</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/elio-mei-presents-tomato-tomato-tomato-san-francisco-california-05-15-2026/event/1C006445B7E14878" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Jaguar Sun &amp; Kurt Travis - Daisy Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 15</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $30.67</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/jaguar-sun-kurt-travis-brick-and-mortar-music-hall-tickets/14077874" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Blink 180TRUE and Babes Against The Machine</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 15</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/blink-180true-and-babes-against-the-san-diego-california-05-15-2026/event/0A00647BC8379CAF" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">The Observatory North Park</span>
+            </div>
+            <h2 class="event-name">Electric Feels: Indie Rock + Electronic Dance Party</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 15</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/electric-feels-indie-rock-electronic-dance-san-diego-california-05-15-2026/event/0B006451A1854703" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Golden Era Rave | 2010’s EDM Classics</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 15</span>
+                    <span class="sep">·</span><span class="time">9:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $24.30</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/golden-era-rave-2010s-music-box-tickets/14800273" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">APE with DJ Otto</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 16</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $31.39</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/ape-with-dj-otto-cafe-du-nord-tickets/14755033" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">Yumi Zouma</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 16</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $38.13</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/yumi-zouma-the-independent-tickets/14658713" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Antony Szmierek</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 16</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/antony-szmierek-brick-and-mortar-music-hall-tickets/14772273" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Ritz</span>
+            </div>
+            <h2 class="event-name">Leftöver Crack, Human Issue, Spaceman Bob</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 16</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $27.74</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/leftver-crack-human-issue-spaceman-the-ritz-tickets/14750863" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Broadway Rave (18+ w/ID)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 16</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/broadway-rave-18-wid-san-diego-california-05-16-2026/event/0A00647AA60B7B54" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">hemlocke springs: the apple tree under the sea tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 16</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $37.80</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/hemlocke-springs-the-apple-tree-music-box-tickets/14139414" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Your Neighbors - Live In Real Life</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 17</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $28.30</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/your-neighbors-live-cafe-du-nord-tickets/14106074" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Lupe Fiasco - Food &amp; Liquor 20th Anniversary Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 17</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/lupe-fiasco-food-liquor-20th-anniversary-san-diego-california-05-17-2026/event/0A0064455F4A326B" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Jared Benjamin</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 17</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/jared-benjamin-san-diego-california-05-17-2026/event/0A006430F4770BFC" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Mietze Conte</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, May 18</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/mietze-conte-san-diego-california-05-18-2026/event/0A006458936D27AC" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Regency Ballroom</span>
+            </div>
+            <h2 class="event-name">Smokedope2016 w/ GHOSTFACEKUSH</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 19</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7xZ-y" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">The Ritz</span>
+            </div>
+            <h2 class="event-name">Show Me The Body, Provoker, Ingrown, CLIQUE, Dry Socket</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 19</span>
+                    <span class="sep">·</span><span class="time">6:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $263.35</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/show-me-the-body-provoker-the-ritz-tickets/14810533" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">GELLI HAHA - WHERE IN THE WORLD IS GELLI HAHA TOUR 2026</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 19</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/gelli-haha-where-in-the-world-san-diego-california-05-19-2026/event/0A006430FE9E2D01" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Observatory North Park</span>
+            </div>
+            <h2 class="event-name">Nettspend - early life crisis</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 19</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/nettspend-early-life-crisis-san-diego-california-05-19-2026/event/0B00644CB8496C34" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Katelyn Tarver with ROSIE</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, May 20</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/katelyn-tarver-with-rosie-cafe-du-nord-tickets/14066284" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Arts Fishing Club</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, May 20</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/arts-fishing-club-san-diego-california-05-20-2026/event/0A00635FB2916CB2" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Neoni - How to Kill a Fairytale Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, May 20</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $32.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/neoni-how-to-music-box-tickets/14789413" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Leftover Crack</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, May 21</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/leftover-crack-san-diego-california-05-21-2026/event/0A0064648D904775" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Gavin Magnus - The &quot;Locked In&quot; Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, May 21</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/gavin-magnus-the-locked-in-tour-san-diego-california-05-21-2026/event/0A006465DBBD9C5C" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">The Independent</span>
+            </div>
+            <h2 class="event-name">Electric Feels</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 22</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $29.38</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/electric-feels-the-independent-tickets/14172114" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">The Fillmore</span>
+            </div>
+            <h2 class="event-name">Mt. Joy 2026: Celebrating 10 Years Of Mt. Joy</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 22</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/mt-joy-2026-celebrating-10-years-san-francisco-california-05-22-2026/event/1C00648799C2C6BE" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Glom — &quot;as above, so below&quot; us tour 2026</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 22</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $23.97</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/glom-as-above-so-brick-and-mortar-music-hall-tickets/13986964" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Ritz</span>
+            </div>
+            <h2 class="event-name">PeelingFlesh, Missing Link, Kruelty, Bayway</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 22</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $31.34</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/peelingflesh-missing-link-kruelty-bayway-the-ritz-tickets/14149874" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Gimmie Gimmie Disco (18+ w/ ID)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 22</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/gimmie-gimmie-disco-18-w-id-san-diego-california-05-22-2026/event/0A00647AAB6981C8" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Koastle - In the Beginning Tour Phase Two w/ Conrad.</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 22</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $30.05</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/koastle-in-the-music-box-tickets/14757903" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">Benny Benassi</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 22</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $39.95</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/benny-benassi-nova-sd-tickets/14753403" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Neck of the Woods</span>
+            </div>
+            <h2 class="event-name">The Philharmonik/ Rituals Of Mine/ Dawnfarer/ Jakhari Smith</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 23</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $24.66</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/the-philharmonik-rituals-of-mine-neck-of-the-woods-tickets/14138794" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Swedish American Hall</span>
+            </div>
+            <h2 class="event-name">The Heavy Heavy (Duo) with Andrew St. James</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 23</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $36.54</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/the-heavy-heavy-duo-with-swedish-american-hall-tickets/14145894" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Great American Music Hall</span>
+            </div>
+            <h2 class="event-name">Feng</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 23</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7-I4w" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">The Ritz</span>
+            </div>
+            <h2 class="event-name">Electric Feels: Indie Rock + Indie Dance Party</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 23</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $19</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/electric-feels-indie-rock-the-ritz-tickets/14165694" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">HOUSE PARTY: A Sweaty Love-Letter To The 2010s Rager (21+ w/ ID)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 23</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/house-party-a-sweaty-loveletter-to-san-diego-california-05-23-2026/event/0A00647BD0AAA478" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">The Midway</span>
+            </div>
+            <h2 class="event-name">KSHMR (21+ Event)</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 24</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7OEFe" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Brick &amp; Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Heembeezy: Beezy World Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 24</span>
+                    <span class="sep">·</span><span class="time">8:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/heembeezy-beezy-world-tour-brick-and-mortar-music-hall-tickets/14759623?REFERRAL_ID=tmfeed" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">HEEMBEEZY: BEEZY WORLD TOUR</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 24</span>
+                    <span class="sep">·</span><span class="time">8:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/heembeezy-beezy-world-tour-brick-and-mortar-music-hall-tickets/14759613" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Eric Reprid</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 24</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/eric-reprid-san-diego-california-05-24-2026/event/0A00645BB8F494D5" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Dance With The Dead + Magic Sword: The Face Off Tour 2026</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 24</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/dance-with-the-dead-magic-sword-san-diego-california-05-24-2026/event/0A00637906A1A30A" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Kevin Morby, Liam Kazar</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 24</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $46.39</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/kevin-morby-liam-kazar-music-box-tickets/14140244" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Kevin Morby, Liam Kazar</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 24</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/kevin-morby-liam-kazar-music-box-tickets/14834063" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">The Paper Kites</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Mon, May 25</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/the-paper-kites-san-diego-california-05-25-2026/event/0A00645783383E09" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Alt Bloom</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 26</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $27.58</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/alt-bloom-brick-and-mortar-music-hall-tickets/14789043" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Warfield</span>
+            </div>
+            <h2 class="event-name">Wale &amp; Smino</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, May 26</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7-a8Y" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Neck of the Woods</span>
+            </div>
+            <h2 class="event-name">Pocket Full Of Crumbs/ Seko/ One Hundred Angel</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, May 27</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $14.60</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/pocket-full-of-crumbs-seko-neck-of-the-woods-tickets/14769083" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Rostam - American Stories Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, May 27</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/rostam-american-stories-music-box-tickets/14761463" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Jorden Kyle</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, May 28</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $25.26</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/jorden-kyle-brick-and-mortar-music-hall-tickets/14834943" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Pradabagshawty presents: The Five Problems Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, May 28</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/pradabagshawty-presents-the-five-problems-tour-san-diego-california-05-28-2026/event/0A006477C988A44B" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Warfield</span>
+            </div>
+            <h2 class="event-name">Trap Karaoke: San Francisco</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 29</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.universe.com/events/trap-karaoke-san-francisco-tickets-VBJZWC?ref=ticketmaster" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="Santa Cruz" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">Santa Cruz</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Catalyst-CA</span>
+            </div>
+            <h2 class="event-name">Gza</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 29</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7-ZoV" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Lords of Acid, Dead on a Sunday, Princess Superstar</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 29</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $39.59</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/lords-of-acid-dead-on-music-box-tickets/14023184" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">Joyryde</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 29</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $24.95</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/joyryde-nova-sd-tickets/14757353" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Juvenile&#x27;s Boiling Point Album Release Tour with The 400 Degreez Band</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, May 29</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/juveniles-boiling-point-album-release-tour-san-diego-california-05-29-2026/event/0A00642C67021967" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">PETCO Park</span>
+            </div>
+            <h2 class="event-name">Mau P</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 30</span>
+                    <span class="sep">·</span><span class="time">5:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7OwFU" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">OPIUO</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 30</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $32.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/opiuo-music-box-tickets/14768693" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">Showtek</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 30</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $19.95</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/showtek-nova-sd-tickets/14839343" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Natalie Nunn: &quot;Already Rich&quot; Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, May 30</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/natalie-nunn-already-rich-tour-san-diego-california-05-30-2026/event/0A00647E8B165C94" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">The Ritz</span>
+            </div>
+            <h2 class="event-name">Lords of Acid, Dead on a Sunday, Princess Superstar, MZ Neon, Tony &amp; The Kiki</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 31</span>
+                    <span class="sep">·</span><span class="time">6:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $41.90</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/lords-of-acid-dead-on-the-ritz-tickets/14056104" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">SOMA - Sidestage</span>
+            </div>
+            <h2 class="event-name">Ray Bull: Please Stop Laughing Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, May 31</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $30.74</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/ray-bull-please-stop-laughing-soma-sidestage-tickets/14144634" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Castro Theatre</span>
+            </div>
+            <h2 class="event-name">Qveen Herby: Isle of Qveen Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, Jun 2</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/qveen-herby-isle-of-qveen-tour-san-francisco-california-06-02-2026/event/1C006434F993FCA4" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">SEAHAVEN, Breakup Shoes, House &amp; Home</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Jun 3</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/seahaven-breakup-shoes-house-brick-and-mortar-music-hall-tickets/14786343" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Petco Park</span>
+            </div>
+            <h2 class="event-name">The Kid LAROI - A Perfect World Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Jun 3</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/the-kid-laroi-a-perfect-world-san-diego-california-06-03-2026/event/0A00644B8010392B" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Brick &amp; Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">ATM Danny</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Jun 4</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/atm-danny-brick-and-mortar-music-hall-tickets/14189984?REFERRAL_ID=tmfeed" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Brick &amp; Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">ATM DANNY</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Jun 4</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/atm-danny-brick-mortar-music-hall-tickets/14189994" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">The Lagoons</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Thu, Jun 4</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $32.55</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/the-lagoons-music-box-tickets/14182544" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">ALAIN WHYTE BAND, DJ Ray Chaos</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Jun 5</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $33.24</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/alain-whyte-band-dj-ray-brick-and-mortar-music-hall-tickets/14797923" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">The Masonic</span>
+            </div>
+            <h2 class="event-name">The Kid LAROI - A Perfect World Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Jun 5</span>
+                    <span class="sep">·</span><span class="time">7:30 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/the-kid-laroi-a-perfect-world-san-francisco-california-06-05-2026/event/1C00644ACF97E748" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Jose" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Jose</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">The Ritz</span>
+            </div>
+            <h2 class="event-name">True North, Out In Front, PINKNOISE</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Jun 5</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $22.09</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/true-north-out-in-front-the-ritz-tickets/14842663" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Music Box</span>
+            </div>
+            <h2 class="event-name">Kommunity FK, Ex-Voto, Nervous Gender Reloaded, The Exile, DJ Grimm Beatz</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Jun 5</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $34.03</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/kommunity-fk-ex-voto-nervous-music-box-tickets/14089974" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">SOMA - Sidestage</span>
+            </div>
+            <h2 class="event-name">BIXBY</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Jun 5</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $135.62</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/bixby-soma-sidestage-tickets/14739843" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">Qveen Herby - Isle of Qveen Tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Fri, Jun 5</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/qveen-herby-isle-of-qveen-tour-san-diego-california-06-05-2026/event/0A00643571182AF8" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Brick and Mortar Music Hall</span>
+            </div>
+            <h2 class="event-name">Racing Mount Pleasant</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Jun 6</span>
+                    <span class="sep">·</span><span class="time">9:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $0</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/racing-mount-pleasant-brick-and-mortar-music-hall-tickets/14164414" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Nova SD</span>
+            </div>
+            <h2 class="event-name">Malaa</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Jun 6</span>
+                    <span class="sep">·</span><span class="time">10:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $29.95</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/malaa-nova-sd-tickets/14836693" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">ATM Danny</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sat, Jun 6</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/atm-danny-san-diego-california-06-06-2026/event/0A00645A96B56861" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">The Castro Theatre</span>
+            </div>
+            <h2 class="event-name">I&#x27;m With Her - Sing Me Alive Tour 2026</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Sun, Jun 7</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/im-with-her-sing-me-alive-san-francisco-california-06-07-2026/event/1C006444D16F0866" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Indie">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Indie</span>
+                <span class="venue">Cafe Du Nord</span>
+            </div>
+            <h2 class="event-name">Syd Taylor</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, Jun 9</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">From $30.36</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketweb.com/event/syd-taylor-cafe-du-nord-tickets/14811353" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Diego" data-genre="Rap">
+            <div class="card-meta">
+                <span class="city-tag">San Diego</span>
+                <span class="genre-tag">Rap</span>
+                <span class="venue">Voodoo Room at the House of Blues San Diego</span>
+            </div>
+            <h2 class="event-name">sewerperson: i feel happy and i&#x27;m smiling tour</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Tue, Jun 9</span>
+                    <span class="sep">·</span><span class="time">7:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/sewerperson-i-feel-happy-and-im-san-diego-california-06-09-2026/event/0A00646D28682524" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+
+        <div class="card" data-city="San Francisco" data-genre="Electronic">
+            <div class="card-meta">
+                <span class="city-tag">San Francisco</span>
+                <span class="genre-tag">Electronic</span>
+                <span class="venue">Swedish American Hall</span>
+            </div>
+            <h2 class="event-name">Flawed Mangoes</h2>
+            <div class="card-footer">
+                <div class="event-info">
+                    <span class="date">Wed, Jun 10</span>
+                    <span class="sep">·</span><span class="time">8:00 PM</span>
+                    <span class="sep">·</span>
+                    <span class="price">See tickets</span>
+                </div>
+                <a class="tickets-link" href="https://www.ticketmaster.com/event/Z7r9jZ1A7-g4P" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+        </div>
+        </main>
+
+        <p class="no-results" id="no-results">No events match this filter combination.</p>
+
+        <footer>
+            <div>Last updated: April 13, 2026 at 4:21 PM</div>
+            <div>Source: Ticketmaster Discovery API · Refreshes monthly on the 1st</div>
+        </footer>
+
+    </div>
+
+    <script>
+    (function () {
+        var activeCity  = 'all';
+        var activeGenre = 'all';
+        var countEl     = document.getElementById('event-count');
+        var noResults   = document.getElementById('no-results');
+        var cards       = document.querySelectorAll('.card');
+
+        // Show/hide cards based on both active filters
+        function filterCards() {
+            var visible = 0;
+
+            cards.forEach(function (card) {
+                var cityMatch  = activeCity  === 'all' || card.dataset.city  === activeCity;
+                var genreMatch = activeGenre === 'all' || card.dataset.genre === activeGenre;
+
+                if (cityMatch && genreMatch) {
+                    card.style.display = '';
+                    visible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Update the event count in the stats row
+            countEl.textContent = visible;
+
+            // Show "no results" message if nothing matches
+            noResults.style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        // Wire up a tab group: clicking a tab sets it active and re-filters
+        function setupTabs(groupId, onSelect) {
+            var group = document.getElementById(groupId);
+            if (!group) return;
+
+            group.addEventListener('click', function (e) {
+                var tab = e.target.closest('.tab');
+                if (!tab) return;
+
+                // Toggle active class
+                group.querySelectorAll('.tab').forEach(function (t) {
+                    t.classList.remove('active');
+                });
+                tab.classList.add('active');
+
+                onSelect(tab.dataset.filter);
+                filterCards();
+            });
+        }
+
+        setupTabs('city-tabs',  function (val) { activeCity  = val; });
+        setupTabs('genre-tabs', function (val) { activeGenre = val; });
+
+    })();
+    </script>
+
+</body>
+</html>
